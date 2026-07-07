@@ -1,0 +1,615 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="pt-3 container-fluid">
+     <form method="POST" id="formRequest" action="/requests/">
+          {% csrf_token %}
+          <div class="row">
+               <div class="col-md-10" id="main_container">
+                    <div class="row pt-2">
+                         <div class="col-md-11">
+                              <label for="inputSubject" class="fw-bold">Subject <i class="bi bi-asterisk link-danger"></i></label>
+                              <input type="text" class="form-control" id="inputSubject"/>
+                              
+                         </div>
+                         <div class="col-md-1">
+                              <label for="linkViewLogs">View Log</label>
+                              <a href="#" id="linkViewLogs"><i class="bi bi-newspaper fs-3"></i></a>
+                         </div>               
+                    </div>
+                    <div class="row pt-2">
+                         <div class="col-md-2">
+                              <label for="inputNumber" class="fw-bold">Number <i class="bi bi-asterisk link-danger"></i></label>
+                              <input type="text" class="form-control" id="inputNumber" />
+                         </div>
+                         <div class="col-md-4">
+                              <label for="inputDeadline" class="fw-bold">Deadline <i class="bi bi-asterisk link-danger"></i></label>
+                              <input type="text" class="form-control" id="inputDeadline" placeholder="YYYY-MM-DD" autocomplete="off">               
+                         </div>
+                         <div class="col-md-1 pt-3 text-danger fw-bold">
+                              OR
+                         </div>
+                         <div class="col-md-4 pt-3">
+                              <div class="form-check form-check-inline">
+                                   <input class="form-check-input" type="radio" name="radioDeadline" id="radioAsap"/>
+                                   <label class="form-check-label" for="radioAsap">
+                                        ASAP
+                                   </label>
+                              </div>
+                              <div class="form-check form-check-inline">
+                                   <input class="form-check-input" type="radio" name="radioDeadline" id="radioAnytime">
+                                   <label class="form-check-label" for="radioAnytime">
+                                        ANYTIME
+                                   </label>
+                              </div>                                       
+                         </div>
+                    </div>
+                    <div class="row pt-2">
+                         <div class="col-md-4">
+                              <label for="inputRequestDate" class="fw-bold">Request Date <i class="bi bi-asterisk link-danger"></i></label>
+                              <input type="text" class="form-control" id="inputRequestDate" placeholder="YYYY-MM-DD" autocomplete="off">
+                         </div>
+                         <div class="col-md-2">
+                              <label for="inputPriority" class="fw-bold">Priority <i class="bi bi-asterisk link-danger"></i></label>
+                              <select class="form-select" id="inputPriority">
+                                   <option value="">Priority</option>
+                                   <option value="H">H</option>
+                                   <option value="L">L</option>
+                                   <option value="M">M</option>
+                              </select>                    
+                         </div>
+                         <div class="col-md-3">
+                              <label for="inputSource" class="fw-bold">Source <i class="bi bi-asterisk link-danger"></i></label>
+                              <select class="form-select" id="inputSource">
+                                   <option value="">Source</option>
+                                   <option value="Banner">Banner</option>
+                                   <option value="BOR">BOR</option>
+                                   <option value="CL">CL</option>
+                                   <option value="F&S">F&S</option>
+                                   <option value="FED">FED</option>
+                                   <option value="OSFA">OSFA</option>
+                                   <option value="OTH">OTH</option>
+                                   <option value="ST">ST</option>
+                                   <option value="UGA">UGA</option>
+                              </select>
+                         </div>                         
+                         <div class="col-md-3">
+                              <label for="inputDepartment" class="fw-bold">Department <i class="bi bi-asterisk link-danger"></i></label>
+                              <select class="form-select" id="inputDepartment">
+                                   <option value="">Department</option>
+                                   <option value="Client Services">Client Services</option>
+                                   <option value="Compliance">Compliance</option>
+                                   <option value="Data Entry">Data Entry</option>
+                                   <option value="Director">Director</option>
+                                   <option value="Federal Programs">Federal Programs</option>
+                                   <option value="FWS">FWS</option>
+                                   <option value="General">General</option>
+                                   <option value="Loans">Loans</option>
+                                   <option value="Multiple">Multiple</option>
+                                   <option value="Office Administration">Office Administration</option>
+                                   <option value="Operations">Operations</option>
+                                   <option value="Outreach">Outreach</option>
+                                   <option value="Records">Records</option>
+                                   <option value="Scholarships">Scholarships</option>
+                                   <option value="State Programs">State Programs</option>
+                                   <option value="Survey">Survey</option>
+                                   <option value="Technoworld">Technoworld</option>
+                                   <option value="Verification">Verification</option>
+                              </select>                     
+                         </div>
+                    </div>
+                    <div class="row pt-2">
+                         <div class="col-md-8">
+                              <label for="inputProgram">Program</label>
+                              <input type="text" class="form-control" id="inputProgram" />
+                         </div>    
+                         <div class="col-md-4">
+                              <label for="inputStatus">Status</label>
+                              <select class="form-select" id="inputStatus">
+                                   <option value="">Status</option>
+                                   <option value="C">C</option>
+                                   <option value="P">P</option>
+                                   <option value="V">V</option>
+                                   <option value="W">W</option>                                                                                                    
+                              </select>
+                         </div>  
+                         <!--                       
+                         <div class="col-md-4">
+                              <label for="inputCompleteDate">Complete Date</label>
+                              <input type="text" class="form-control" id="inputCompleteDate" placeholder="YYYY-MM-DD" autocomplete="off">
+                         </div>
+                         -->
+                    </div>
+                    <div class="row pt-2" id="containerDeleteDate">
+                         <div class="col-md-4">
+                              <label for="inputDeleteDate">Delete Date</label>
+                              <input type="text" class="form-control" id="inputDeleteDate" placeholder="YYYY-MM-DD" autocomplete="off">
+                         </div>
+                    </div>
+                    <div class="row pt-2" id="containerApprovalAuthority">
+                         <div class="col-md-12">
+                              <label for="inputApprovalAuthority">Approval Authority</label>
+                              <input type="text" class="form-control" id="inputApprovalAuthority" />
+                         </div>
+                    </div>
+                    <div class="row pt-2" id="containerRequestingUsers">
+                         <div class="col-md-12">
+                              <label for="inputRequestingUsers">Requesting Users</label>
+                              <input type="text" class="form-control" id="inputRequestingUsers" />
+                         </div>
+                    </div>
+                    <div class="row pt-2" id="containerProgrammers">
+                         <div class="col-md-12">
+                              <label for="inputProgrammers">Programmers</label>
+                              <input type="text" class="form-control" id="inputProgrammers" />
+                         </div>
+                    </div>
+                    <div class="row pt-2">
+                         <div class="col-md-12">
+                              <label for="inputSynopsis">Synopsis</label>
+                              <textarea type="text" class="form-control" id="inputSynopsis" rows="7"></textarea>
+                         </div>               
+                    </div>
+                    <div class="row pt-2">
+                         <div class="col-md-4">
+                              <label for="inputAttachments">Attachments</label>                              
+                              <input type="file" name="attachments" id="fileInput" class="form-control" multiple />
+                         </div>
+                         <div class="col-md-8">
+                             <ul id="fileList" class="pt-2"></ul> 
+                         </div>                         
+                    </div>
+               </div>
+               <div class="col-md-2" id="checkRequestingUsers">
+                    <div class="row pt-2">
+                         Requesting Users
+                    </div>
+               </div>
+               <!--
+               <div class="col-md-2" id="checkRequestingProgrammers">
+                    <div class="row pt-2">
+                         Programmers
+                    </div>
+               </div>
+               -->               
+          </div> 
+          <div class="row">
+               <div class="col-12 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success" >Save</button>
+               </div>               
+          </div>         
+     </form>
+</div>
+
+
+<script>
+     const action = "{{ action }}";
+     {% if id %}
+     const requestId = "{{ id }}";
+     {% else %}
+     const requestId = null;
+     {% endif %}
+
+     {% if new_number %}
+     const new_number = "{{ new_number }}"
+     {% else %}
+     const new_number = null
+     {% endif %}
+     let allFiles = [];
+
+     console.log("Action:", action);
+     console.log("ID:", requestId);
+     console.log("New Number:", new_number);
+     console.log("User ID", "{{user.id}}")     
+     console.log("User First Name", "{{user.first_name}}")
+     console.log("User Last Name", "{{user.last_name}}")
+     console.log("User Is Requestor", "{{user.isRequestor}}")
+
+     getRequestors();
+     // getProgrammers();
+
+     formRequest = document.getElementById("formRequest");
+
+     inputSubject = document.getElementById("inputSubject");
+     inputNumber = document.getElementById("inputNumber");
+     inputStatus = document.getElementById("inputStatus");
+     inputPriority = document.getElementById("inputPriority");
+     inputSource = document.getElementById("inputSource");
+     inputDepartment = document.getElementById("inputDepartment");
+     inputProgram = document.getElementById("inputProgram");
+     inputApprovalAuthority = document.getElementById("inputApprovalAuthority");
+     inputRequestingUsers = document.getElementById("inputRequestingUsers");
+     // inputProgrammers = document.getElementById("inputProgrammers");
+     inputSynopsis = document.getElementById("inputSynopsis");
+     inputDeadline = document.getElementById("inputDeadline");
+
+     containerApprovalAuthority = document.getElementById("containerApprovalAuthority");
+     containerRequestingUsers = document.getElementById("containerRequestingUsers");
+     containerProgrammers = document.getElementById("containerProgrammers");
+     containerDeleteDate = document.getElementById("containerDeleteDate");
+
+     fileInput = document.getElementById("fileInput");
+     fileList = document.getElementById("fileList");
+
+     inputRequestDate = $('#inputRequestDate');
+     // inputCompleteDate = $('#inputCompleteDate');
+     inputDeleteDate = $('#inputDeleteDate');
+
+     inputRequestDateEl = document.getElementById("inputRequestDate");
+     // inputCompleteDateEl = document.getElementById("inputCompleteDate");
+     inputDeleteDateEl = document.getElementById("inputDeleteDate");
+
+     radioAsap = document.getElementById("radioAsap");
+     radioAnytime = document.getElementById("radioAnytime");
+
+     // Main container for layout changes
+     mainContainer = document.getElementById("main_container");
+
+     //   ALWAYS READONLY
+     inputNumber.setAttribute("readonly", "readonly");
+     inputApprovalAuthority.setAttribute("readonly", "readonly");
+
+     switch(action) {
+          case "add":
+               inputNumber.value = new_number
+               inputStatus.value = 'P';
+               
+               //   SET REQUEST DATE TO TODAY
+               const today = new Date();
+               const formattedDate = today.getFullYear() + '-' + 
+                    String(today.getMonth() + 1).padStart(2, '0') + '-' + 
+                    String(today.getDate()).padStart(2, '0');
+               inputRequestDateEl.value = formattedDate;
+               
+               //   SHOWS BLANK FORM
+               containerApprovalAuthority.style.display = 'none';
+               containerRequestingUsers.style.display = 'none';
+               containerProgrammers.style.display = 'none';
+               containerDeleteDate.style.display = 'none';
+               
+               clearErrors();
+
+               break;
+          case "edit":
+               loadEdit(requestId)
+               break;
+          case "view":
+               checkRequestingUsers.style.display = 'none';
+               containerDeleteDate.style.display = 'none';
+
+               mainContainer.classList.remove('col-md-10');
+               mainContainer.classList.add('col-md-12');
+               
+               loadView(requestId)
+               break;
+          case "delete":
+               loadDelete(requestId)
+               break;
+          default:
+               console.error("Invalid action");
+     }
+
+     function clearErrors(){
+          inputSubject.classList.remove('border', 'border-3', 'border-danger');
+          inputDeadline.classList.remove('border', 'border-3', 'border-danger');
+          inputRequestDate.removeClass('border border-3 border-danger'); // JQUERY ELEMENT
+          inputPriority.classList.remove('border', 'border-3', 'border-danger');
+          inputSource.classList.remove('border', 'border-3', 'border-danger');
+          inputDepartment.classList.remove('border', 'border-3', 'border-danger');
+     }
+
+     function loadEdit(id) {
+          console.log("Editing", id);
+     }
+
+     function loadView(id) {
+          console.log("Viewing", id);
+          getRequest(id);
+
+          inputSubject.setAttribute("readonly", "readonly");          
+          inputStatus.setAttribute("disabled", "true");
+          inputPriority.setAttribute("disabled", "true");
+          inputSource.setAttribute("disabled", "true");
+          inputDepartment.setAttribute("disabled", "true");
+          inputProgram.setAttribute("readonly", "readonly");
+          inputRequestingUsers.setAttribute("readonly", "readonly");
+          // inputProgrammers.setAttribute("readonly", "readonly");
+          inputSynopsis.setAttribute("readonly", "readonly");
+          inputDeadline.setAttribute("readonly", "readonly");
+
+          inputRequestDate.prop('disabled', true)
+          // inputCompleteDate.prop('disabled', true)
+          inputDeleteDate.prop('disabled', true)
+     }
+
+     function loadDelete(id) {
+          console.log("Editing", id);
+     }
+
+     function getRequest(id){
+          fetch(`/api/requests/${id}`, {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to fetch request.');
+               }  
+               item = await response.json();
+               console.log("request", item);
+
+               inputSubject.value = item.subject;
+               inputNumber.value = item.number;
+               inputStatus.value = item.status;
+               inputPriority.value = item.priority;
+               inputSource.value = item.source;
+               inputDepartment.value = item.department;
+               inputProgram.value = item.program;
+               inputApprovalAuthority.value = "[[Approval Authority]]";
+               inputRequestingUsers.value = "[[Requesting Users]]";
+               // inputProgrammers.value = "[[Programmers]]";
+               inputSynopsis.value = item.comment;
+
+               inputDeadline.value = item.deadline;
+
+               inputRequestDate.datepicker('setDate', item.request_date)
+               // inputCompleteDate.datepicker('setDate', item.complete_date)
+               inputDeleteDate.datepicker('setDate', item.delete_date)
+          });
+     };
+     
+     function getRequestors(){
+          fetch('/api/users/requestors', {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to fetch requestors.')
+               }
+               requestors = await response.json();
+               console.log(requestors);
+
+               container = document.getElementById('checkRequestingUsers');
+
+               requestors.forEach(item => {                    
+                    //   IF LOGGED IN USER IS A "REQUESTOR" OR "REQUESTOR ADMIN" AND ACTION IS "ADD" CHECK AND DISABLE CHECKBOX
+                    if(item.id == {{ user.id }} && ("{{ user.isRequestor }}" == "True" || "{{ user.isRequestorAdmin }}" == "True" ) && "{{ action }}" == "add"){
+                         container.innerHTML += `<div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${item.id}" checked disabled/>
+                              <label class="form-check-label" for="requestorCheck_${item.id}">
+                                   ${item.first_name} ${item.last_name}
+                              </label>
+                         </div>`                         
+                    } else {
+                         container.innerHTML += `<div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${item.id}" />
+                              <label class="form-check-label" for="requestorCheck_${item.id}">
+                                   ${item.first_name} ${item.last_name}
+                              </label>
+                         </div>`
+                    }
+               });
+
+          });
+     }
+
+     /*
+     function getProgrammers(){
+          fetch('/api/users/programmers', {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to fetch programmers.')
+               }
+               requestors = await response.json();
+               console.log(requestors);
+
+               container = document.getElementById('checkRequestingProgrammers');
+
+               requestors.forEach(item => {
+                    container.innerHTML += `<div class="form-check">
+                         <input class="form-check-input" type="checkbox" value="" id="programmerCheck_${item.id}" />
+                         <label class="form-check-label" for="programmerCheck_${item.id}">
+                              ${item.first_name} ${item.last_name}
+                         </label>
+                    </div>`
+               });
+
+          });
+     }
+     */
+
+     $(document).ready(function () {          
+          $('#inputRequestDate').datepicker({
+               format: 'yyyy-mm-dd',   // Date format
+               autoclose: true,        // Close picker after selection
+               todayHighlight: true,   // Highlight today's date
+               defaultDate: 0          // Default to today
+          });
+
+          $('#inputDeadline').datepicker({
+               format: 'yyyy-mm-dd',   // Date format
+               autoclose: true,        // Close picker after selection
+               todayHighlight: true    // Highlight today's date
+          });
+
+          /*
+          $('#inputCompleteDate').datepicker({
+               format: 'yyyy-mm-dd',   // Date format
+               autoclose: true,        // Close picker after selection
+               todayHighlight: true    // Highlight today's date
+          });
+          */
+
+          $('#inputDeleteDate').datepicker({
+               format: 'yyyy-mm-dd',   // Date format
+               autoclose: true,        // Close picker after selection
+               todayHighlight: true    // Highlight today's date
+          });          
+     });
+
+     //   ON CHANGE FOR FILE INPUT TO ADD MULTIPLE FILES
+     fileInput.addEventListener("change", event => {
+          const newFiles = Array.from(event.target.files);
+
+          allFiles = allFiles.concat(newFiles);
+          
+          renderFileList();
+
+          fileInput.value = "";
+     });
+
+     //   RENDER THE FILE(S) 
+     function renderFileList(){
+          fileList.innerHTML = "";
+
+          allFiles.forEach((file, index) => {
+               const li = document.createElement("li");
+               li.textContent = file.name;
+
+               const btn = document.createElement("i");
+               btn.className = "bi bi-x-circle-fill link-danger ps-4";
+
+               btn.onclick = () => {
+                    allFiles.splice(index, 1);
+                    renderFileList();
+               };
+
+               li.appendChild(btn);
+               fileList.appendChild(li);
+          });
+     }
+
+     function getCheckedIds(prefix) {
+          return Array.from(document.querySelectorAll(`input[id^="${prefix}"]:checked`))
+               .map(el => el.id.replace(prefix, ""));
+     }
+
+     function getCSRFToken() {
+          const tokenInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+          if (tokenInput) {
+               return tokenInput.value;
+          }
+          const name = "csrftoken";
+          const cookies = document.cookie.split(";").map(c => c.trim());
+          const match = cookies.find(c => c.startsWith(`${name}=`));
+          return match ? decodeURIComponent(match.split("=")[1]) : "";
+     }
+
+     //   SAVE REQUEST
+     formRequest.addEventListener("submit", event => {
+          event.preventDefault();
+          clearErrors();
+          let hasErrors = false;
+          
+          //   SUBJECT
+          if(!inputSubject || inputSubject.value.trim() === ""){               
+               hasErrors = true;
+               inputSubject.classList.add('border', 'border-3', 'border-danger');
+          }
+
+          if(!inputDeadline || inputDeadline.value.trim() === "" && (!radioAsap.checked && !radioAnytime.checked)){
+               hasErrors = true;
+               inputDeadline.classList.add('border', 'border-3', 'border-danger');
+          }
+
+          // JQUERY ELEMENT
+          if(!inputRequestDate || inputRequestDate.val().trim() === ""){
+               hasErrors = true;
+               inputRequestDate.addClass('border border-3 border-danger'); 
+          }
+
+          if(!inputPriority || inputPriority.value.trim() === ""){
+               hasErrors = true;
+               inputPriority.classList.add('border', 'border-3', 'border-danger');
+          }
+
+          if(!inputSource || inputSource.value.trim() === ""){
+               hasErrors = true;
+               inputSource.classList.add('border', 'border-3', 'border-danger');
+          }          
+
+          if(!inputDepartment || inputDepartment.value.trim() === ""){
+               hasErrors = true;
+               inputDepartment.classList.add('border', 'border-3', 'border-danger');
+          }  
+
+          if(hasErrors){
+               console.log("HAS ERRORS SUBMIT ADD");
+               return;
+          }
+
+          const formData = new FormData(formRequest);
+
+          formData.set("subject", inputSubject.value.trim());
+          formData.set("number", inputNumber.value.trim().replace('-', ''));
+          formData.set("deadline", inputDeadline.value.trim());
+          const deadlineValue = radioAsap.checked ? "ASAP" : radioAnytime.checked ? "ANYTIME" : "";
+          formData.set("deadline_select", deadlineValue);
+          formData.set("request_date", inputRequestDateEl.value.trim());
+          formData.set("priority", inputPriority.value.trim());
+          formData.set("source", inputSource.value.trim());
+          formData.set("department", inputDepartment.value.trim());
+          formData.set("program", inputProgram.value.trim());
+          formData.set("status", inputStatus.value.trim());
+          formData.set("comment", inputSynopsis.value.trim());
+          formData.set("delete_date", inputDeleteDateEl.value.trim());
+          formData.set("approval_authority", inputApprovalAuthority.value.trim());
+          formData.set("requesting_users_text", inputRequestingUsers.value.trim());
+
+          //   FIELDS NOT USED
+          // formData.set("complete_date", inputCompleteDateEl.value.trim());
+          formData.set("complete_date", null);
+          // formData.set("programmers_text", inputProgrammers.value.trim());
+          formData.set("programmers_text", null);
+
+          const requestingUsers = getCheckedIds("requestorCheck_");
+          if(requestingUsers.length){
+               formData.set("requesting_user_ids", JSON.stringify(requestingUsers));
+          }
+
+          /*
+          const programmerUsers = getCheckedIds("programmerCheck_");
+          if(programmerUsers.length){
+               formData.set("programmer_ids", JSON.stringify(programmerUsers));
+          }
+          */
+
+          allFiles.forEach(file => {
+               formData.append("attachments", file);
+          });
+
+          fetch("/api/requests/", {
+               method: "POST",
+               headers: {
+                    "X-CSRFToken": getCSRFToken(),
+               },
+               body: formData,
+          })
+          .then(res => {
+               if(!res.ok){
+                    throw new Error("Failed to save request");
+               }
+               return res.json();
+          })
+          .then(data => {
+               console.log("Saved request:", data);
+               window.location.href = "/requests/";
+          })
+          .catch(err => console.error(err));
+     });
+</script>
+
+{% endblock %}
