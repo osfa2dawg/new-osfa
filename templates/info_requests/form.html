@@ -133,20 +133,24 @@
                          <div class="col-md-12">
                               <label for="inputApprovalAuthority">Approval Authority</label>
                               <input type="text" class="form-control" id="inputApprovalAuthority" />
+                              <div class="form-control pt-2" id="inputApprovalAuthorityView" style="background-color:#e9ecef"></div>
                          </div>
                     </div>
                     <div class="row pt-2" id="containerRequestingUsers">
                          <div class="col-md-12">
                               <label for="inputRequestingUsers">Requesting Users</label>
                               <input type="text" class="form-control" id="inputRequestingUsers" />
+                              <div class="form-control pt-2 align-middle" id="inputRequestingUsersView" style="background-color:#e9ecef"></div>
                          </div>
                     </div>
+                    <!--
                     <div class="row pt-2" id="containerProgrammers">
                          <div class="col-md-12">
                               <label for="inputProgrammers">Programmers</label>
                               <input type="text" class="form-control" id="inputProgrammers" />
                          </div>
                     </div>
+                    -->
                     <div class="row pt-2">
                          <div class="col-md-12">
                               <label for="inputSynopsis">Synopsis</label>
@@ -174,12 +178,14 @@
                          Programmers
                     </div>
                </div>
-               -->               
+               -->
           </div> 
           <div class="row">
                <div class="col-12 d-flex justify-content-end">
-                    <button type="submit" class="btn btn-success" >Save</button>
-               </div>               
+                    <button type="button" class="btn btn-primary m-2" id="cmdSignRequest" data-request-id="{{ id }}" data-user-id="{{ user.id }}"><i class="bi bi-pencil-square fs-5"></i> Sign</button>
+                    <button type="submit" class="btn btn-success m-2" id="cmdSaveRequest"><i class="bi bi-floppy-fill fs-5"></i> Save</button>
+                    <button type="button" class="btn btn-danger m-2" id="cmdCloseRequest"><i class="bi bi-door-closed fs-5"></i> Close</button>
+               </div>
           </div>         
      </form>
 </div>
@@ -199,6 +205,8 @@
      const new_number = null
      {% endif %}
      let allFiles = [];
+     let existingAttachments = [];
+     let removedAttachmentIds = [];
 
      console.log("Action:", action);
      console.log("ID:", requestId);
@@ -208,11 +216,10 @@
      console.log("User Last Name", "{{user.last_name}}")
      console.log("User Is Requestor", "{{user.isRequestor}}")
 
-     getRequestors();
-     // getProgrammers();
-
+     //   FORM
      formRequest = document.getElementById("formRequest");
 
+     //   FORM FIELDS
      inputSubject = document.getElementById("inputSubject");
      inputNumber = document.getElementById("inputNumber");
      inputStatus = document.getElementById("inputStatus");
@@ -220,216 +227,45 @@
      inputSource = document.getElementById("inputSource");
      inputDepartment = document.getElementById("inputDepartment");
      inputProgram = document.getElementById("inputProgram");
-     inputApprovalAuthority = document.getElementById("inputApprovalAuthority");
-     inputRequestingUsers = document.getElementById("inputRequestingUsers");
-     // inputProgrammers = document.getElementById("inputProgrammers");
      inputSynopsis = document.getElementById("inputSynopsis");
      inputDeadline = document.getElementById("inputDeadline");
 
+     //   APPROVAL REQUESTOR ADMIN
      containerApprovalAuthority = document.getElementById("containerApprovalAuthority");
+     inputApprovalAuthority = document.getElementById("inputApprovalAuthority");
+     inputApprovalAuthorityView = document.getElementById("inputApprovalAuthorityView");
+     //   APPROVAL REQUESTOR
      containerRequestingUsers = document.getElementById("containerRequestingUsers");
-     containerProgrammers = document.getElementById("containerProgrammers");
-     containerDeleteDate = document.getElementById("containerDeleteDate");
-
+     inputRequestingUsers = document.getElementById("inputRequestingUsers");
+     inputRequestingUsersView = document.getElementById("inputRequestingUsersView");
+     
+     //   FILES
      fileInput = document.getElementById("fileInput");
      fileList = document.getElementById("fileList");
 
-     inputRequestDate = $('#inputRequestDate');
-     // inputCompleteDate = $('#inputCompleteDate');
+     //   DATES
+     containerDeleteDate = document.getElementById("containerDeleteDate");
+     inputRequestDate = $('#inputRequestDate');     
      inputDeleteDate = $('#inputDeleteDate');
-
      inputRequestDateEl = document.getElementById("inputRequestDate");
-     // inputCompleteDateEl = document.getElementById("inputCompleteDate");
      inputDeleteDateEl = document.getElementById("inputDeleteDate");
-
      radioAsap = document.getElementById("radioAsap");
      radioAnytime = document.getElementById("radioAnytime");
 
      // Main container for layout changes
      mainContainer = document.getElementById("main_container");
 
+     //   BUTTONS
+     cmdSaveRequest = document.getElementById("cmdSaveRequest");
+     cmdCloseRequest = document.getElementById("cmdCloseRequest");
+     cmdSignRequest = document.getElementById("cmdSignRequest");
+     
      //   ALWAYS READONLY
      inputNumber.setAttribute("readonly", "readonly");
      inputApprovalAuthority.setAttribute("readonly", "readonly");
 
-     switch(action) {
-          case "add":
-               inputNumber.value = new_number
-               inputStatus.value = 'P';
-               
-               //   SET REQUEST DATE TO TODAY
-               const today = new Date();
-               const formattedDate = today.getFullYear() + '-' + 
-                    String(today.getMonth() + 1).padStart(2, '0') + '-' + 
-                    String(today.getDate()).padStart(2, '0');
-               inputRequestDateEl.value = formattedDate;
-               
-               //   SHOWS BLANK FORM
-               containerApprovalAuthority.style.display = 'none';
-               containerRequestingUsers.style.display = 'none';
-               containerProgrammers.style.display = 'none';
-               containerDeleteDate.style.display = 'none';
-               
-               clearErrors();
-
-               break;
-          case "edit":
-               loadEdit(requestId)
-               break;
-          case "view":
-               checkRequestingUsers.style.display = 'none';
-               containerDeleteDate.style.display = 'none';
-
-               mainContainer.classList.remove('col-md-10');
-               mainContainer.classList.add('col-md-12');
-               
-               loadView(requestId)
-               break;
-          case "delete":
-               loadDelete(requestId)
-               break;
-          default:
-               console.error("Invalid action");
-     }
-
-     function clearErrors(){
-          inputSubject.classList.remove('border', 'border-3', 'border-danger');
-          inputDeadline.classList.remove('border', 'border-3', 'border-danger');
-          inputRequestDate.removeClass('border border-3 border-danger'); // JQUERY ELEMENT
-          inputPriority.classList.remove('border', 'border-3', 'border-danger');
-          inputSource.classList.remove('border', 'border-3', 'border-danger');
-          inputDepartment.classList.remove('border', 'border-3', 'border-danger');
-     }
-
-     function loadEdit(id) {
-          console.log("Editing", id);
-     }
-
-     function loadView(id) {
-          console.log("Viewing", id);
-          getRequest(id);
-
-          inputSubject.setAttribute("readonly", "readonly");          
-          inputStatus.setAttribute("disabled", "true");
-          inputPriority.setAttribute("disabled", "true");
-          inputSource.setAttribute("disabled", "true");
-          inputDepartment.setAttribute("disabled", "true");
-          inputProgram.setAttribute("readonly", "readonly");
-          inputRequestingUsers.setAttribute("readonly", "readonly");
-          // inputProgrammers.setAttribute("readonly", "readonly");
-          inputSynopsis.setAttribute("readonly", "readonly");
-          inputDeadline.setAttribute("readonly", "readonly");
-
-          inputRequestDate.prop('disabled', true)
-          // inputCompleteDate.prop('disabled', true)
-          inputDeleteDate.prop('disabled', true)
-     }
-
-     function loadDelete(id) {
-          console.log("Editing", id);
-     }
-
-     function getRequest(id){
-          fetch(`/api/requests/${id}`, {
-               method: 'GET',
-               headers: {
-                    'Content-Type': 'application/json'
-               }
-          })
-          .then(async response => {
-               if(!response.ok){
-                    throw new Error('Failed to fetch request.');
-               }  
-               item = await response.json();
-               console.log("request", item);
-
-               inputSubject.value = item.subject;
-               inputNumber.value = item.number;
-               inputStatus.value = item.status;
-               inputPriority.value = item.priority;
-               inputSource.value = item.source;
-               inputDepartment.value = item.department;
-               inputProgram.value = item.program;
-               inputApprovalAuthority.value = "[[Approval Authority]]";
-               inputRequestingUsers.value = "[[Requesting Users]]";
-               // inputProgrammers.value = "[[Programmers]]";
-               inputSynopsis.value = item.comment;
-
-               inputDeadline.value = item.deadline;
-
-               inputRequestDate.datepicker('setDate', item.request_date)
-               // inputCompleteDate.datepicker('setDate', item.complete_date)
-               inputDeleteDate.datepicker('setDate', item.delete_date)
-          });
-     };
-     
-     function getRequestors(){
-          fetch('/api/users/requestors', {
-               method: 'GET',
-               headers: {
-                    'Content-Type': 'application/json'
-               }
-          })
-          .then(async response => {
-               if(!response.ok){
-                    throw new Error('Failed to fetch requestors.')
-               }
-               requestors = await response.json();
-               console.log(requestors);
-
-               container = document.getElementById('checkRequestingUsers');
-
-               requestors.forEach(item => {                    
-                    //   IF LOGGED IN USER IS A "REQUESTOR" OR "REQUESTOR ADMIN" AND ACTION IS "ADD" CHECK AND DISABLE CHECKBOX
-                    if(item.id == {{ user.id }} && ("{{ user.isRequestor }}" == "True" || "{{ user.isRequestorAdmin }}" == "True" ) && "{{ action }}" == "add"){
-                         container.innerHTML += `<div class="form-check">
-                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${item.id}" checked disabled/>
-                              <label class="form-check-label" for="requestorCheck_${item.id}">
-                                   ${item.first_name} ${item.last_name}
-                              </label>
-                         </div>`                         
-                    } else {
-                         container.innerHTML += `<div class="form-check">
-                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${item.id}" />
-                              <label class="form-check-label" for="requestorCheck_${item.id}">
-                                   ${item.first_name} ${item.last_name}
-                              </label>
-                         </div>`
-                    }
-               });
-
-          });
-     }
-
-     /*
-     function getProgrammers(){
-          fetch('/api/users/programmers', {
-               method: 'GET',
-               headers: {
-                    'Content-Type': 'application/json'
-               }
-          })
-          .then(async response => {
-               if(!response.ok){
-                    throw new Error('Failed to fetch programmers.')
-               }
-               requestors = await response.json();
-               console.log(requestors);
-
-               container = document.getElementById('checkRequestingProgrammers');
-
-               requestors.forEach(item => {
-                    container.innerHTML += `<div class="form-check">
-                         <input class="form-check-input" type="checkbox" value="" id="programmerCheck_${item.id}" />
-                         <label class="form-check-label" for="programmerCheck_${item.id}">
-                              ${item.first_name} ${item.last_name}
-                         </label>
-                    </div>`
-               });
-
-          });
-     }
-     */
+     //   ALWAYS START AS hidden
+     cmdSignRequest.style.display = "none";
 
      $(document).ready(function () {          
           $('#inputRequestDate').datepicker({
@@ -460,31 +296,269 @@
           });          
      });
 
-     //   ON CHANGE FOR FILE INPUT TO ADD MULTIPLE FILES
-     fileInput.addEventListener("change", event => {
-          const newFiles = Array.from(event.target.files);
+     switch(action) {
+          case "add":
+               inputNumber.value = new_number
+               inputStatus.value = 'P';
+               
+               //   SET REQUEST DATE TO TODAY
+               const today = new Date();
+               const formattedDate = today.getFullYear() + '-' + 
+                    String(today.getMonth() + 1).padStart(2, '0') + '-' + 
+                    String(today.getDate()).padStart(2, '0');
+               inputRequestDateEl.value = formattedDate;
+               
+               //   SHOWS BLANK FORM
+               containerApprovalAuthority.style.display = 'none';
+               containerRequestingUsers.style.display = 'none';
+               // containerProgrammers.style.display = 'none';
+               containerDeleteDate.style.display = 'none';
+               inputRequestingUsersView.style.display = 'none';
+               inputApprovalAuthorityView.style.display = 'none';
+               
+               clearErrors();
 
-          allFiles = allFiles.concat(newFiles);
-          
-          renderFileList();
+               break;
+          case "edit":
+               inputRequestingUsers.style.display = 'none';
+               inputApprovalAuthority.style.display = 'none';
 
-          fileInput.value = "";
-     });
+               inputRequestingUsersView.style.display = '';
+               inputApprovalAuthorityView.style.display = '';
 
-     //   RENDER THE FILE(S) 
-     function renderFileList(){
+               loadEdit(requestId)
+               break;
+          case "view":
+               inputRequestingUsers.style.display = 'none';
+               inputApprovalAuthority.style.display = 'none';
+
+               checkRequestingUsers.style.display = 'none';
+               containerDeleteDate.style.display = 'none';
+
+               inputRequestingUsersView.style.display = '';
+               inputApprovalAuthorityView.style.display = '';
+               cmdSaveRequest.style.display = "none";
+
+               mainContainer.classList.remove('col-md-10');
+               mainContainer.classList.add('col-md-12');
+               
+               loadView(requestId)
+               break;
+          case "delete":
+               loadDelete(requestId)
+               break;
+          default:
+               console.error("Invalid action");
+     }
+
+     function clearErrors(){
+          inputSubject.classList.remove('border', 'border-3', 'border-danger');
+          inputDeadline.classList.remove('border', 'border-3', 'border-danger');
+          inputRequestDate.removeClass('border border-3 border-danger'); // JQUERY ELEMENT
+          inputPriority.classList.remove('border', 'border-3', 'border-danger');
+          inputSource.classList.remove('border', 'border-3', 'border-danger');
+          inputDepartment.classList.remove('border', 'border-3', 'border-danger');
+     }
+
+     function loadEdit(id) {
+          console.log("Editing", id);
+          getRequest(id);
+     }
+
+     function loadView(id) {
+          console.log("Viewing", id);
+          getRequest(id);
+
+          inputSubject.setAttribute("readonly", "readonly");          
+          inputStatus.setAttribute("disabled", "true");
+          inputPriority.setAttribute("disabled", "true");
+          inputSource.setAttribute("disabled", "true");
+          inputDepartment.setAttribute("disabled", "true");
+          inputProgram.setAttribute("readonly", "readonly");
+          inputRequestingUsers.setAttribute("readonly", "readonly");
+          inputSynopsis.setAttribute("readonly", "readonly");
+          inputDeadline.setAttribute("readonly", "readonly");
+
+          inputRequestDate.prop('disabled', true)
+          inputDeleteDate.prop('disabled', true)
+
+          // inputCompleteDate.prop('disabled', true)
+          // inputProgrammers.setAttribute("readonly", "readonly");
+     }
+
+     function loadDelete(id) {
+          console.log("Editing", id);
+     }
+
+     function getRequest(id){
+          fetch(`/api/requests/${id}`, {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to fetch request.');
+               }  
+               item = await response.json();
+               console.log("request", item);
+
+               inputSubject.value = item.subject;
+               inputNumber.value = item.number;
+               inputStatus.value = item.status;
+               inputPriority.value = item.priority;
+               inputSource.value = item.source;
+               inputDepartment.value = item.department;
+               inputProgram.value = item.program;
+               // inputProgrammers.value = "[[Programmers]]";
+               inputSynopsis.value = item.comment;
+               inputDeadline.value = item.deadline;
+
+               inputRequestDate.datepicker('setDate', item.request_date)
+               // inputCompleteDate.datepicker('setDate', item.complete_date)
+               inputDeleteDate.datepicker('setDate', item.delete_date)
+
+               inputApprovalAuthority.value = "[[Approval Authority]]";
+               inputRequestingUsers.value = "[[Requesting Users]]";
+
+               let requestingUsers = "";
+               let requestingAuthority = "";
+
+               getRequestors(item.osfarequestuser_set.map(item => item.user));
+
+               // Loop through the request users
+               for (const osfarequest of item.osfarequestuser_set) {
+                    const user = osfarequest.user;
+
+                    // Determine if the request is signed
+                    let requestSigned = "";
+                    if (osfarequest.request_signed) {
+                         const signedDate = formatSignedDate(osfarequest.request_signed);
+                         requestSigned = "<span style='color:green'>[Signed: " + signedDate + "]</span>, ";
+                    } else {
+                         // Determine if the signed in user needs to sign request
+                         if(user.id === {{ user.id }}){
+                              cmdSignRequest.style.display = ''
+                         }
+                         requestSigned = "<span style='color:red'>[Pending]</span>, ";
+                    }
+                    // Determine if user is a requestor or admin and build strings
+                    if(user.isRequestor){
+                         // Append user name and signed status
+                         requestingUsers += ` ${user.first_name} ${user.last_name} ${requestSigned}`;
+                    } else {
+                         // Append user name and signed status
+                         requestingAuthority += ` ${user.first_name} ${user.last_name} ${requestSigned}`;
+                    }
+               }
+
+               // Show in the requesting users read-only view and keep the hidden input text in sync
+               inputRequestingUsersView.innerHTML = requestingUsers.trim() ? requestingUsers.trim().slice(0, -1) : "<p>None</p>";
+               inputRequestingUsers.value = requestingUsers;
+               // Show in the requesting authority read-only view and keep the hidden input text in sync
+               inputApprovalAuthorityView.innerHTML = requestingAuthority.trim() ? requestingAuthority.trim().slice(0, -1) : "<p>None</p>";
+               inputApprovalAuthority.value = requestingAuthority;
+
+
+               existingAttachments = item.requests_attachments || [];
+               removedAttachmentIds = [];
+               renderAttachmentList();
+          });
+     };
+     
+     function getRequestors(selected_requestors){
+          console.log("selected_requestors", selected_requestors);
+          fetch('/api/users/requestors', {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to fetch requestors.')
+               }
+               requestors = await response.json();
+               console.log(requestors);
+
+               container = document.getElementById('checkRequestingUsers');
+               container.innerHTML = "";
+
+               requestors.forEach(requestor => {                    
+                    //   IF LOGGED IN USER IS A "REQUESTOR" OR "REQUESTOR ADMIN" AND ACTION IS "ADD" CHECK AND DISABLE CHECKBOX
+                    if(requestor.id == {{ user.id }} && ("{{ user.isRequestor }}" == "True" || "{{ user.isRequestorAdmin }}" == "True" ) && ("{{ action }}" == "add" || "{{ action }}" == "edit")){
+                         container.innerHTML += `<div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${requestor.id}" checked disabled/>
+                              <label class="form-check-label" for="requestorCheck_${requestor.id}">
+                                   ${requestor.first_name} ${requestor.last_name}
+                              </label>
+                         </div>`                         
+                    }
+                    else if(selected_requestors.some(user => user.id == requestor.id)){
+                         container.innerHTML += `<div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${requestor.id}" checked/>
+                              <label class="form-check-label" for="requestorCheck_${requestor.id}">
+                                   ${requestor.first_name} ${requestor.last_name}
+                              </label>
+                         </div>`                          
+                    } 
+                    else {
+                         container.innerHTML += `<div class="form-check">
+                              <input class="form-check-input" type="checkbox" value="" id="requestorCheck_${requestor.id}" />
+                              <label class="form-check-label" for="requestorCheck_${requestor.id}">
+                                   ${requestor.first_name} ${requestor.last_name}
+                              </label>
+                         </div>`
+                    }
+               });
+
+          });
+     }
+
+     function renderAttachmentList(){
           fileList.innerHTML = "";
+
+          existingAttachments.forEach((attachment) => {
+               const li = document.createElement("li");
+               li.className = "mb-2";
+
+               const link = document.createElement("a");
+               link.href = attachment.file;
+               link.target = "_blank";
+               link.rel = "noopener noreferrer";
+               link.textContent = attachment.original_name;
+
+               const btn = document.createElement("button");
+               btn.type = "button";
+               btn.className = "btn btn-link btn-sm text-danger p-0 ps-2";
+               btn.innerHTML = "<i class='bi bi-x-circle-fill fs-6'></i>";
+               btn.onclick = () => {
+                    if (!removedAttachmentIds.includes(attachment.id)) {
+                         removedAttachmentIds.push(attachment.id);
+                    }
+                    existingAttachments = existingAttachments.filter(item => item.id !== attachment.id);
+                    renderAttachmentList();
+               };
+
+               li.appendChild(link);
+               li.appendChild(btn);
+               fileList.appendChild(li);
+          });
 
           allFiles.forEach((file, index) => {
                const li = document.createElement("li");
+               li.className = "mb-2";
                li.textContent = file.name;
 
-               const btn = document.createElement("i");
-               btn.className = "bi bi-x-circle-fill link-danger ps-4";
+               const btn = document.createElement("button");
+               btn.type = "button";
+               btn.className = "btn btn-link btn-sm text-danger p-0 ps-2";
+               btn.innerHTML = "<i class='bi bi-x-circle-fill fs-6'></i>";
 
                btn.onclick = () => {
                     allFiles.splice(index, 1);
-                    renderFileList();
+                    renderAttachmentList();
                };
 
                li.appendChild(btn);
@@ -494,9 +568,10 @@
 
      function getCheckedIds(prefix) {
           return Array.from(document.querySelectorAll(`input[id^="${prefix}"]:checked`))
-               .map(el => el.id.replace(prefix, ""));
+               .map(el => Number(el.id.replace(prefix, "")));
      }
 
+     //   GET CSRF TOKEN
      function getCSRFToken() {
           const tokenInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
           if (tokenInput) {
@@ -507,6 +582,72 @@
           const match = cookies.find(c => c.startsWith(`${name}=`));
           return match ? decodeURIComponent(match.split("=")[1]) : "";
      }
+
+     //   FORMAT SIGNED DATE
+     function formatSignedDate(value) {
+          if (!value) {
+               return "";
+          }
+
+          const date = new Date(value);
+          if (Number.isNaN(date.getTime())) {
+               return value;
+          }
+
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          const year = date.getFullYear();
+          return `${month}/${day}/${year}`;
+     }     
+
+     //   ON CHANGE FOR FILE INPUT TO ADD MULTIPLE FILES
+     fileInput.addEventListener("change", event => {
+          const newFiles = Array.from(event.target.files);
+
+          allFiles = allFiles.concat(newFiles);
+          
+          renderAttachmentList();
+
+          fileInput.value = "";
+     });
+
+     //   SAVE SIGNATURE
+     formRequest.addEventListener("click", event => {
+          const signButton = event.target.closest("#cmdSignRequest");
+          if(!signButton){
+               return;
+          }
+
+          event.preventDefault();
+          console.log("cmdSignRequest click");
+
+          const requestIdToSign = signButton.getAttribute("data-request-id");
+          const userIdToSign = signButton.getAttribute("data-user-id");
+
+          signButton.disabled = true;
+          signButton.innerHTML = '<i class="bi bi-pencil-square fs-5"></i>Signing...';
+
+          fetch(`/api/requests/signature/${requestIdToSign}/${userIdToSign}`, {
+               method: 'POST',
+               headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCSRFToken()
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to save signature.');
+               }
+               await response.json();
+               getRequest(requestIdToSign);
+               cmdSignRequest.style.display = "none";
+          })
+          .catch(error => {
+               console.error(error);
+               signButton.disabled = false;
+               signButton.innerHTML = '<i class="bi bi-pencil-square fs-5"></i>Sign';
+          });
+     });
 
      //   SAVE REQUEST
      formRequest.addEventListener("submit", event => {
@@ -580,6 +721,10 @@
                formData.set("requesting_user_ids", JSON.stringify(requestingUsers));
           }
 
+          if (removedAttachmentIds.length) {
+               formData.set("remove_attachment_ids", JSON.stringify(removedAttachmentIds));
+          }
+
           /*
           const programmerUsers = getCheckedIds("programmerCheck_");
           if(programmerUsers.length){
@@ -591,8 +736,11 @@
                formData.append("attachments", file);
           });
 
-          fetch("/api/requests/", {
-               method: "POST",
+          const method = requestId ? "PATCH" : "POST";
+          const endpoint = requestId ? `/api/requests/${requestId}` : "/api/requests/";
+
+          fetch(endpoint, {
+               method: method,
                headers: {
                     "X-CSRFToken": getCSRFToken(),
                },
@@ -610,6 +758,48 @@
           })
           .catch(err => console.error(err));
      });
+
+     //   CLOSE REQUEST
+     cmdCloseRequest.addEventListener("click", event => {
+          window.location.href = "/requests";
+     });
+
+     // inputCompleteDateEl = document.getElementById("inputCompleteDate");
+     // inputCompleteDate = $('#inputCompleteDate');
+     // inputProgrammers = document.getElementById("inputProgrammers");
+     // containerProgrammers = document.getElementById("containerProgrammers");
+     // getProgrammers();
+
+     /*
+     function getProgrammers(){
+          fetch('/api/users/programmers', {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error('Failed to fetch programmers.')
+               }
+               requestors = await response.json();
+               console.log(requestors);
+
+               container = document.getElementById('checkRequestingProgrammers');
+
+               requestors.forEach(item => {
+                    container.innerHTML += `<div class="form-check">
+                         <input class="form-check-input" type="checkbox" value="" id="programmerCheck_${item.id}" />
+                         <label class="form-check-label" for="programmerCheck_${item.id}">
+                              ${item.first_name} ${item.last_name}
+                         </label>
+                    </div>`
+               });
+
+          });
+     }
+     */     
+
 </script>
 
 {% endblock %}

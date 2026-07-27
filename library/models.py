@@ -57,6 +57,7 @@ class OsfaRequests(models.Model):
     complete_date = models.DateField(null=True, blank=True)
     delete_date = models.DateTimeField(null=True, blank=True)
     approved = models.BooleanField(default=False)
+    log = models.TextField(null=True, blank=True)
     
     users = models.ManyToManyField(
         OsfaUser,

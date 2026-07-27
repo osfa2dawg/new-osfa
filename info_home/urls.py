@@ -4,5 +4,5 @@ from .views import home, login_view, logout_view
 urlpatterns = [
     path('login/', login_view),
     path('logout/', logout_view),
-    path('', home),
+    path('', home, name='home'),
 ]

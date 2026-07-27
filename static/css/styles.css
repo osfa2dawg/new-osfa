@@ -1,0 +1,10 @@
+.nav-link{
+     color:white;
+}
+.nav-link:hover, .nav-link:focus{
+     color:white;
+}
+.dropdown-item:active{
+     color:black;
+     background-color: #e9ecef;
+}

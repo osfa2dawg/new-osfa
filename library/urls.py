@@ -2,6 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    #   SAVING SIGNATURE
+    path('requests/signature/<int:pk>/<int:uid>', views.request_sign, name='request-sign'),
+    
     #   DETAILS
     path('requests/<int:pk>', views.requests_detail, name='requests-details'),
     path('example/<int:pk>/', views.example_detail, name='example-detail'),    

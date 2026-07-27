@@ -22,12 +22,21 @@ def format_request_number(number: str):
 def parse_ids(value):
      if not value:
           return []
+
      if isinstance(value, str):
           try:
-               return json.loads(value)
+               parsed_value = json.loads(value)
           except ValueError:
-               return [value]
-     return list(value)
+               return [int(value)] if value.isdigit() else [value]
+
+          if isinstance(parsed_value, list):
+               return [int(item) if isinstance(item, str) and item.isdigit() else item for item in parsed_value]
+          return [int(parsed_value)] if isinstance(parsed_value, str) and parsed_value.isdigit() else [parsed_value]
+
+     if isinstance(value, list):
+          return [int(item) if isinstance(item, str) and item.isdigit() else item for item in value]
+
+     return [value]
 
 def nullable_date(value):
      if value is None or value == "":

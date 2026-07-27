@@ -1,3 +1,158 @@
-from django.test import TestCase
+import json
 
-# Create your tests here.
+from django.test import TestCase
+from rest_framework.test import APIClient
+
+from .models import OsfaRequestUser, OsfaRequests, OsfaUser, OsfaRequestsAttachments
+
+#   python manage.py test library.tests
+
+
+class RequestPatchTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='patcher', password='secret123')
+        self.client.force_authenticate(user=self.user)
+        self.request_obj = OsfaRequests.objects.create(
+            number=2,
+            request_date='2024-01-02',
+            subject='Original subject',
+            status='P',
+            complete_date='2026-01-01',
+        )
+
+    def test_patch_updates_existing_request(self):
+        response = self.client.patch(
+            f'/api/requests/{self.request_obj.pk}',
+            {'subject': 'Updated subject', 'status': 'C'},
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.request_obj.refresh_from_db()
+        self.assertEqual(self.request_obj.subject, 'Updated subject')
+        self.assertEqual(self.request_obj.status, 'C')
+
+    def test_patch_appends_log_entry(self):
+        existing_user = OsfaUser.objects.create_user(username='existing-user', password='secret123')
+        new_user = OsfaUser.objects.create_user(username='new-user', password='secret123')
+        attachment = OsfaRequestsAttachments.objects.create(
+            request=self.request_obj,
+            uploaded_by=self.user,
+            original_name='old-file.txt',
+            file='uploads/old-file.txt',
+        )
+
+        response = self.client.patch(
+            f'/api/requests/{self.request_obj.pk}',
+            {
+                'subject': 'Updated subject',
+                'status': 'C',
+                'requesting_user_ids': json.dumps([str(existing_user.pk), str(new_user.pk)]),
+                'remove_attachment_ids': [attachment.pk],
+            },
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.request_obj.refresh_from_db()
+        log_text = self.request_obj.log or ""
+        self.assertIn('PATCHER', log_text.upper())
+        self.assertIn('subject', log_text.lower())
+        self.assertIn('updated subject', log_text.lower())
+        self.assertIn('users added', log_text.lower())
+        self.assertIn('attachments removed', log_text.lower())
+
+    def test_patch_preserves_existing_request_users_when_ids_are_sent(self):
+        existing_user = OsfaUser.objects.create_user(username='existing-user', password='secret123')
+        new_user = OsfaUser.objects.create_user(username='new-user', password='secret123')
+        OsfaRequestUser.objects.create(user=existing_user, request=self.request_obj)
+
+        response = self.client.patch(
+            f'/api/requests/{self.request_obj.pk}',
+            {
+                'subject': 'Updated subject',
+                'status': 'P',
+                'requesting_user_ids': json.dumps([str(existing_user.pk), str(new_user.pk)]),
+            },
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        linked_user_ids = set(
+            OsfaRequestUser.objects.filter(request=self.request_obj).values_list('user_id', flat=True)
+        )
+        self.assertIn(existing_user.pk, linked_user_ids)
+        self.assertIn(new_user.pk, linked_user_ids)
+
+
+class RequestAttachmentRemovalTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='attachment-user', password='secret123')
+        self.client.force_authenticate(user=self.user)
+        self.request_obj = OsfaRequests.objects.create(
+            number=3,
+            request_date='2024-01-03',
+            subject='Attachment request',
+            status='P',
+        )
+        self.attachment = OsfaRequestsAttachments.objects.create(
+            request=self.request_obj,
+            uploaded_by=self.user,
+            original_name='old-file.txt',
+            file='uploads/old-file.txt',
+        )
+
+    def test_patch_removes_selected_existing_attachments(self):
+        response = self.client.patch(
+            f'/api/requests/{self.request_obj.pk}',
+            {'subject': 'Attachment request', 'remove_attachment_ids': [self.attachment.pk]},
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(OsfaRequestsAttachments.objects.filter(pk=self.attachment.pk).exists())
+
+
+class RequestDeleteTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='delete-user', password='secret123')
+        self.client.force_authenticate(user=self.user)
+        self.request_obj = OsfaRequests.objects.create(
+            number=4,
+            request_date='2024-01-04',
+            subject='Delete me',
+            status='P',
+        )
+
+    def test_delete_request_removes_it(self):
+        response = self.client.delete(f'/api/requests/{self.request_obj.pk}')
+
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(OsfaRequests.objects.filter(pk=self.request_obj.pk).exists())
+
+
+class RequestSignTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='tester', password='secret123')
+        self.client.force_authenticate(user=self.user)
+        self.request_obj = OsfaRequests.objects.create(
+            number=1,
+            request_date='2024-01-01',
+            subject='Test request',
+            status='P',
+        )
+        self.request_user = OsfaRequestUser.objects.create(
+            user=self.user,
+            request=self.request_obj,
+        )
+
+    def test_request_sign_marks_user_as_signed(self):
+        response = self.client.post(f'/api/requests/signature/{self.request_obj.pk}/{self.user.pk}')
+
+        self.assertEqual(response.status_code, 200)
+        self.request_user.refresh_from_db()
+        self.assertIsNotNone(self.request_user.request_signed)
