@@ -26,3 +26,7 @@ def logout_view(request):
 @login_required
 def home(request):
     return render(request, 'info_home/home.html')
+
+@login_required
+def notaries(request):
+     return render(request, 'info_home/notaries.html')

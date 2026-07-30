@@ -16,4 +16,5 @@ urlpatterns = [
     #   LISTS
     path('example/', views.example_list, name='example-list'),
     path('requests/', views.requests_list, name='requests-list'),
+    path('notaries/', views.notaries_list, name='notaries-list'),
 ]

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="container">
+     <h2>Notaries</h2>
+
+     <table class="table table-hover">
+          <thead>
+               <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+               </tr>
+          </thead>
+          <tbody id="table-body">
+               <tr>
+                    <td colspan="4">
+                         Loading items...
+                    </td>
+               </tr>
+          </tbody>
+     </table>
+
+</div>
+
+
+<script>
+
+     document.addEventListener("DOMContentLoaded", () => {
+          const tableBody = document.getElementById("table-body");
+
+          fetch('/api/notaries', {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if(!response.ok){
+                    throw new Error("Failed to get notaries.");
+               }
+               const data = await response.json();
+
+               console.log(data);
+
+               tableBody.innerHTML = "";
+
+               if(data.length === 0){
+                    tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center;">No notaries found.</td></tr>';
+                    return;
+               }
+
+               data.forEach(item => {
+                    const rowHtml = `
+                         <tr>
+                              <td>${item.first_name} ${item.last_name}</td>
+                              <td>${item.email}</td>
+                              <td>Coming soon...</td>
+                              <td>${item.department_name}</td>
+                         </tr>
+                    `;
+
+                    tableBody.innerHTML += rowHtml;
+               });
+          })
+          .catch(error => {
+               console.log("Error: ", error);
+                tableBody.innerHTML = '<tr><td colspan="10" class="error">Could not load notaries at this time.</td></tr>';               
+          });
+
+     });
+
+</script>
+
+{% endblock %}

@@ -7,9 +7,21 @@ class ExampleModelSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class OsfaUserSerializer(serializers.ModelSerializer):
+    department_id = serializers.IntegerField(source='department.id', read_only=True)
+    department_name = serializers.CharField(source='department.name', read_only=True)
+
     class Meta:
         model = OsfaUser
-        fields = ['id', 'email', 'first_name', 'last_name', 'isRequestor', 'isRequestorAdmin']
+        fields = [
+            'id',
+            'email',
+            'first_name',
+            'last_name',
+            'isRequestor',
+            'isRequestorAdmin',
+            'department_id',
+            'department_name',
+        ]
 
 class OsfaRequestsAttachmentsSerializer(serializers.ModelSerializer):
     class Meta:

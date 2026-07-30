@@ -1,23 +1,88 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Home{% endblock %}
 
 {% block content %}
 
-<script>
-    fetch('/api/example/')
-    .then(response => response.json())
-    .then(data => {
-        console.log(data);
-
-        let container = document.getElementById('data');
-        data.forEach(item => {
-            container.innerHTML += `<p>${item.name}</p>`;
-        });
-    });
-</script>
-
-<div id="data"></div>
+<div class="row mt-3">
+  <div class="col-sm-4 ps-1">
+    <div class="card text-white bg-danger">
+        <div class="card-header fs-6">
+            Featured
+        </div>
+        <div class="card-body">
+            <p>Calendars</p>
+        </div>
+    </div>
+  </div>
+  <div class="col-sm-2 ps-1">
+    <div class="card text-white bg-danger">
+        <div class="card-header">
+            Miscellaneous
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush rounded-3">
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Staff Handbook</a></li>
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Work Order</a></li>
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Peak Processing and Service Date</a></li>
+                <li class="list-group-item text-danger"><a href="https://hcm-sso.onehcm.usg.edu/" target="_blank" class="link-danger">OneUSG Connect</a></li>
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Leave Request Calendar</a></li>
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Leave Request Manager</a></li>
+                <li class="list-group-item text-danger"><a href="{% static 'documents/SchoolofMedicineContactInformation.pdf' %}" target="_blank" class="link-danger">School of Medicine Contact Information</a></li>
+            </ul>            
+        </div>
+    </div>
+  </div>
+   <div class="col-sm-2 ps-1">
+    <div class="card text-white bg-danger">
+        <div class="card-header">
+            Tools
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush rounded-3">
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Form Finder</a></li>
+                <li class="list-group-item text-danger"><a href="#" class="link-dark">Reception</a></li>
+                <li class="list-group-item text-danger"><a href="{% static 'documents/B9_Navigation_Reference.pdf' %}" target="_blank" class="link-danger">Banner 9 Navigation</a></li>
+                <li class="list-group-item text-danger"><a href="notaries/" class="link-danger">OSFA Notaries</a></li>
+                <li class="list-group-item text-danger">OSFA Links</li>
+                <li class="list-group-item text-danger">Computer Setup Video</li>
+                <li class="list-group-item text-danger">Banner 9 SSB Screen Shots</li>
+            </ul>            
+        </div>
+    </div>
+  </div>
+  <div class="col-sm-2 ps-1">
+    <div class="card text-white bg-danger">
+        <div class="card-header">
+            Technoworld
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush rounded-3">
+                <li class="list-group-item text-danger">Banner Reports</li>
+                <li class="list-group-item text-danger">Banner Reports - ISIR</li>
+                <li class="list-group-item text-danger">Banner Reports - PKG</li>
+                <li class="list-group-item text-danger">Banner Archive</li>
+                <li class="list-group-item text-danger">Requests</li>
+                <li class="list-group-item text-danger">Banner 9 PROD</li>
+                <li class="list-group-item text-danger">Banner 9 Splash Page</li>
+                <li class="list-group-item text-danger">Campus Logic PROD</li>
+            </ul>            
+        </div>
+    </div>
+  </div>
+  <div class="col-sm-2 ps-1">
+    <div class="card text-white bg-danger">
+        <div class="card-header">
+            Statistics
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush rounded-3">
+                <li class="list-group-item text-danger">Mail</li>
+            </ul>            
+        </div>
+    </div>
+</div>
 
 
 {% endblock %}

@@ -7,14 +7,14 @@ class OsfaUserAdmin(UserAdmin):
      fieldsets = (
           *UserAdmin.fieldsets,
           (
-               'Custom Fields', {'fields': ('department', 'isRequestor', 'isRequestorAdmin','isRequestorProgrammer', )}
+               'Custom Fields', {'fields': ('department', 'isRequestor', 'isRequestorAdmin','isRequestorProgrammer', 'isNotary', )}
           ),
      )
      
      add_fieldsets = (
           *UserAdmin.add_fieldsets,
           (
-               'Custom Fields', {'fields': ('department', 'isRequestor', 'isRequestorAdmin', 'isRequestorProgrammer', )}
+               'Custom Fields', {'fields': ('department', 'isRequestor', 'isRequestorAdmin', 'isRequestorProgrammer', 'isNotary', )}
           )
      )
 

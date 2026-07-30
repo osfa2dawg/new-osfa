@@ -297,3 +297,9 @@ def request_sign(request, pk, uid):
      timestamp = request_user.request_signed
      signed_at = timestamp.isoformat() if timestamp is not None else None
      return Response({'status': 'ok', 'request_signed': signed_at})
+
+@api_view(['GET'])
+def notaries_list(request):
+     data = models.OsfaUser.objects.filter(isNotary=1).order_by('first_name')
+     serializer = serializers.OsfaUserSerializer(data, many=True)
+     return Response(serializer.data)

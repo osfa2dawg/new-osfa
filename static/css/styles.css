@@ -8,3 +8,32 @@
      color:black;
      background-color: #e9ecef;
 }
+
+/* Login page styling */
+.login-page {
+    min-height: calc(100vh - 120px);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-logo {
+    max-height: 70px;
+}
+
+.login-card .form-control {
+    min-height: 48px;
+}
+
+.login-card .btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.login-card .btn-primary:hover,
+.login-card .btn-primary:focus {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
