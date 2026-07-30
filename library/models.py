@@ -43,6 +43,8 @@ class OsfaUser(AbstractUser):
     isRequestorAdmin = models.BooleanField(null=False, default=False, verbose_name='Is Requestor Admin')
     isRequestorProgrammer = models.BooleanField(null=False, default=False, verbose_name='Is Requestor Programmer')
     isNotary = models.BooleanField(null=False, default=False, verbose_name="Is Notary")
+    phone_number = models.CharField(max_length=20, blank=True)
+    birthday = models.CharField(max_length=5, blank=True)
      
 class OsfaRequests(models.Model):
     number = models.IntegerField(unique=True, null=False)

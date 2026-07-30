@@ -56,11 +56,12 @@
                }
 
                data.forEach(item => {
+                    const phone_number = item.phone_number ? item.phone_number : "-";
                     const rowHtml = `
                          <tr>
                               <td>${item.first_name} ${item.last_name}</td>
                               <td>${item.email}</td>
-                              <td>Coming soon...</td>
+                              <td>${phone_number}</td>
                               <td>${item.department_name}</td>
                          </tr>
                     `;

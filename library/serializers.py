@@ -21,6 +21,7 @@ class OsfaUserSerializer(serializers.ModelSerializer):
             'isRequestorAdmin',
             'department_id',
             'department_name',
+            'phone_number', 
         ]
 
 class OsfaRequestsAttachmentsSerializer(serializers.ModelSerializer):
