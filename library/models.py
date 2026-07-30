@@ -84,4 +84,24 @@ class OsfaRequestsAttachments(models.Model):
     file = models.FileField(upload_to=osfa_attachment_upload_path)
     uploaded_at = models.DateTimeField(auto_now_add=True)
     
+class OsfaLinksCategory(models.Model):
+    category = models.CharField(max_length=255, null=False)
+
+    def __str__(self):
+        return self.category
+
+class OsfaLinks(models.Model):
+    link_text = models.CharField(max_length=255, null=False)
+    link_url = models.CharField(max_length=255, null=False)
+    category = models.ForeignKey(
+        OsfaLinksCategory,
+        on_delete=models.CASCADE,
+        related_name='links',
+        null=True,
+        blank=True,
+    )
+
+    def __str__(self):
+        return self.link_text
+    
     

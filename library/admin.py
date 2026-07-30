@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import ExampleModel, OsfaUser, OsfaDepartment
+from .models import ExampleModel, OsfaUser, OsfaDepartment, OsfaLinks, OsfaLinksCategory
 
 #    Extend UserAdmin
 class OsfaUserAdmin(UserAdmin):
@@ -26,3 +26,10 @@ class OsfaUserAdmin(UserAdmin):
 admin.site.register(ExampleModel)
 admin.site.register(OsfaUser, OsfaUserAdmin)
 admin.site.register(OsfaDepartment)
+class OsfaLinksAdmin(admin.ModelAdmin):
+     list_display = ('link_text', 'category', 'link_url')
+     list_filter = ('category',)
+     search_fields = ('link_text', 'link_url')
+
+admin.site.register(OsfaLinks, OsfaLinksAdmin)
+admin.site.register(OsfaLinksCategory)

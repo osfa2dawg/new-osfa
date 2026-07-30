@@ -2,6 +2,8 @@ from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
+from django.db.models import Prefetch
+from library.models import OsfaLinksCategory, OsfaLinks
 
 # Create your views here.
 def login_view(request):
@@ -30,3 +32,10 @@ def home(request):
 @login_required
 def notaries(request):
      return render(request, 'info_home/notaries.html')
+
+@login_required
+def links(request):
+     categories = OsfaLinksCategory.objects.prefetch_related(
+          Prefetch('links', queryset=OsfaLinks.objects.order_by('link_text'))
+     ).order_by('category')
+     return render(request, 'info_home/links.html', {'categories': categories})
