@@ -22,7 +22,7 @@ from django.urls import path, include
 urlpatterns = [  
     path('requests/', include('info_requests.urls')),
     path('api/', include('library.urls')),
-    path('admin/', admin.site.urls),
+    path('admin/', admin.site.urls, name='admin'),
     path('', include('info_home.urls')),
 ]
 

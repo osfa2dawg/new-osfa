@@ -49,11 +49,14 @@
                                     <li><a class="dropdown-item" href="/requests/">Requests</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="{% url 'admin:index' %}">Admin</a>
+                            </li>                            
                         </ul>
-                    {% endif %}
-                    {% if user.is_authenticated %}
-                        <a href="#">{{ user.username }}</a>
-                        <a href="/logout/" class="btn btn-info">Logout</a>
+                        <button type="button" class="rounded-3 p-2 me-2" onclick="window.location.href='/logout/'">Logout</button>
+                        <div class="circle-background text-light">
+                            {{ user.first_name|slice:"1" }}{{ user.last_name|slice:"1" }}
+                        </div>
                     {% endif %}
                 </div>
             </div>
@@ -63,6 +66,10 @@
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <!-- Bootstrap Datepicker JS -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+
+        <!-- Put the current time on the page -->
+        <div id="current-time" class="row fs-6 pe-3 justify-content-end pt-1">
+        </div>
 
         <!-- Add all page content inside this div if you want the side nav to push page content to the right (not used if you only want the sidenav to sit on top of the page -->
         <div id="main">
@@ -74,7 +81,6 @@
     <!-- Bootstrap JS -->
     <script src="{% static 'bootstrap/bootstrap.bundle.min.js' %}"></script>
     
-
     <!-- Custom JS -->
     <script src="{% static 'js/scripts.js' %}"></script>
 </body>
