@@ -117,8 +117,8 @@ DATABASES = {
         'ENGINE': os.getenv('DB_ENGINE', 'django.db.backends.mysql'),
         'NAME': os.getenv('DB_NAME', 'new_osfa'),
         'USER': os.getenv('DB_USER', 'new_osfa'),
-        'PASSWORD': os.getenv('DB_PASSWORD', 'password'),
-        'HOST': os.getenv('DB_HOST', 'localhost'),
+        'PASSWORD': os.getenv('DB_PASSWORD', 'TVzq47wPyjTw6rhsinkE'),
+        'HOST': os.getenv('DB_HOST', '172.17.140.47'),
         'PORT': os.getenv('DB_PORT', '3306')
     }
 }
