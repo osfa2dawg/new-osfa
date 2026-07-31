@@ -35,10 +35,24 @@ class OsfaRequestUser(models.Model):
     
     class Meta:
         unique_together = ('user', 'request')
+class OsfaLiveStatus(models.Model):
+    status_text = models.CharField(max_length=50, null=False)
+    status_icon = models.CharField(max_length=50, null=False)
+
+    def __str__(self):
+        return self.status_text
 
 class OsfaUser(AbstractUser):
     extra_field = models.CharField(max_length=100, blank=True)
     department = models.ForeignKey(OsfaDepartment, on_delete=models.CASCADE, null=True, blank=True, related_name="users", verbose_name='Department')  
+    live_status = models.ForeignKey(
+        OsfaLiveStatus,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='users',
+        verbose_name='Live Status'
+    )
     isRequestor = models.BooleanField(null=False, default=False, verbose_name='Is Requestor')
     isRequestorAdmin = models.BooleanField(null=False, default=False, verbose_name='Is Requestor Admin')
     isRequestorProgrammer = models.BooleanField(null=False, default=False, verbose_name='Is Requestor Programmer')
@@ -104,4 +118,5 @@ class OsfaLinks(models.Model):
     def __str__(self):
         return self.link_text
     
+
     
