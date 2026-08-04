@@ -1,14 +1,21 @@
 from rest_framework import serializers
-from .models import ExampleModel, OsfaRequests, OsfaUser, OsfaRequestUser, OsfaRequestsAttachments
+from .models import ExampleModel, OsfaRequests, OsfaUser, OsfaRequestUser, OsfaRequestsAttachments, OsfaLiveStatus
 
 class ExampleModelSerializer(serializers.ModelSerializer):
     class Meta:
         model = ExampleModel
         fields = '__all__'
 
+class OsfaLiveStatusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OsfaLiveStatus
+        fields = ['id', 'status_text', 'status_icon']
+
 class OsfaUserSerializer(serializers.ModelSerializer):
     department_id = serializers.IntegerField(source='department.id', read_only=True)
     department_name = serializers.CharField(source='department.name', read_only=True)
+    live_status = serializers.CharField(source='live_status.status_text', read_only=True)
+    live_status_record = OsfaLiveStatusSerializer(source='live_status', read_only=True)
 
     class Meta:
         model = OsfaUser
@@ -21,7 +28,10 @@ class OsfaUserSerializer(serializers.ModelSerializer):
             'isRequestorAdmin',
             'department_id',
             'department_name',
-            'phone_number', 
+            'phone_number',
+            'live_status',
+            'live_status_record',
+            'username',
         ]
 
 class OsfaRequestsAttachmentsSerializer(serializers.ModelSerializer):

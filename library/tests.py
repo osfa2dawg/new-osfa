@@ -3,7 +3,7 @@ import json
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from .models import OsfaRequestUser, OsfaRequests, OsfaUser, OsfaRequestsAttachments
+from .models import OsfaDepartment, OsfaRequestUser, OsfaRequests, OsfaUser, OsfaRequestsAttachments, OsfaLiveStatus
 
 #   python manage.py test library.tests
 
@@ -132,6 +132,59 @@ class RequestDeleteTests(TestCase):
 
         self.assertEqual(response.status_code, 204)
         self.assertFalse(OsfaRequests.objects.filter(pk=self.request_obj.pk).exists())
+
+
+class UserDepartmentGroupingTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='group-viewer', password='secret123')
+        self.client.force_authenticate(user=self.user)
+
+        self.department_a = OsfaDepartment.objects.create(name='Engineering', code='ENG')
+        self.department_b = OsfaDepartment.objects.create(name='Operations', code='OPS')
+
+        self.user_a = OsfaUser.objects.create_user(username='alice', password='secret123', department=self.department_a)
+        self.user_b = OsfaUser.objects.create_user(username='bob', password='secret123', department=self.department_b)
+        self.user_c = OsfaUser.objects.create_user(username='carol', password='secret123')
+
+    def test_groups_users_by_department(self):
+        response = self.client.get('/api/users/by-department')
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+
+        self.assertEqual(len(payload), 3)
+
+        grouped = {item['department_name']: item['users'] for item in payload}
+        self.assertIn('Engineering', grouped)
+        self.assertIn('Operations', grouped)
+        self.assertIn('Unassigned', grouped)
+
+        self.assertIn(self.user_a.id, [user['id'] for user in grouped['Engineering']])
+        self.assertIn(self.user_b.id, [user['id'] for user in grouped['Operations']])
+        self.assertIn(self.user_c.id, [user['id'] for user in grouped['Unassigned']])
+
+
+class UserLiveStatusTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='livestatus-user', password='secret123')
+        self.live_status = OsfaLiveStatus.objects.create(status_text='Active', status_icon='✅')
+        self.user.live_status = self.live_status
+        self.user.save(update_fields=['live_status'])
+        self.client.force_authenticate(user=self.user)
+
+    def test_includes_live_status_and_live_status_record_in_user_payload(self):
+        response = self.client.get('/api/users/by-department')
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        flat_users = [user for group in payload for user in group['users']]
+        user_payload = next(user for user in flat_users if user['id'] == self.user.id)
+
+        self.assertEqual(user_payload['live_status'], 'Active')
+        self.assertEqual(user_payload['live_status_record']['status_text'], 'Active')
+        self.assertEqual(user_payload['live_status_record']['status_icon'], '✅')
 
 
 class RequestSignTests(TestCase):

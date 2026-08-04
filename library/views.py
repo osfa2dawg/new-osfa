@@ -272,6 +272,32 @@ def requests_detail(request, pk):
      return Response(status=status.HTTP_405_METHOD_NOT_ALLOWED)
      
 @api_view(['GET'])
+def users_by_department_list(request):
+     grouped_users = []
+
+     departments = models.OsfaDepartment.objects.all().order_by('name')
+     for department in departments:
+          users = models.OsfaUser.objects.filter(department=department).order_by('first_name', 'last_name', 'username')
+          if not users.exists():
+               continue
+
+          grouped_users.append({
+               'department_id': getattr(department, 'pk', None),
+               'department_name': department.name,
+               'users': serializers.OsfaUserSerializer(users, many=True).data,
+          })
+
+     unassigned_users = models.OsfaUser.objects.filter(department__isnull=True).order_by('first_name', 'last_name', 'username')
+     if unassigned_users.exists():
+          grouped_users.append({
+               'department_id': None,
+               'department_name': 'Unassigned',
+               'users': serializers.OsfaUserSerializer(unassigned_users, many=True).data,
+          })
+
+     return Response(grouped_users)
+
+@api_view(['GET'])
 def user_requestors_list(request):
      data = models.OsfaUser.objects.filter(isRequestor=1).order_by('first_name')
      serializer = serializers.OsfaUserSerializer(data, many=True)

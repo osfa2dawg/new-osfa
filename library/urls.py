@@ -10,6 +10,7 @@ urlpatterns = [
     path('example/<int:pk>/', views.example_detail, name='example-detail'),    
     
     #   QUERIES
+    path('users/by-department', views.users_by_department_list, name='users-by-department-list'),
     path('users/requestors', views.user_requestors_list, name='users-requestors-list'),
     path('users/programmers', views.user_programmers_list, name='users-programmers-list'),
     

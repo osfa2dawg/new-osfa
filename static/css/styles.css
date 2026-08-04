@@ -50,3 +50,60 @@
      font-size: 16px;
      border: 2px solid white;
 }
+
+.card-header{
+    border-bottom: 1px solid white;
+}
+
+.status-item {
+    position: relative;
+}
+
+.status-trigger {
+    cursor: help;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-hover-card {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
+    display: none;
+    z-index: 1050;
+    min-width: 250px;
+    padding: 0.5rem 0.75rem;
+    background: #fff;
+    color: #212529;
+    border: 1px solid #d0d7de;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    pointer-events: auto;
+    white-space: nowrap;
+}
+
+.status-hover-card.show {
+    display: block;
+}
+
+.live-status-green{
+    color:green
+}
+.live-status-blue{
+    color: #0a58ca;
+}
+.live-status-gray{
+    color: dimgray;
+}
+.live-status-red{
+    color: #ba0c2f;
+}
+.live-status-orange{
+    color: orange;
+}
+
+
+
+
