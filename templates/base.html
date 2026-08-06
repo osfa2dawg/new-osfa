@@ -46,9 +46,150 @@
                                     Documents
                                 </a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="/requests/">Requests</a></li>
+                                    <li><a class="dropdown-item text-danger" href="https://apps.osfa.uga.edu/encrypt/">Encrypt File</a></li>
+                                    <li><a class="dropdown-item text-dark" href="#">OSFA Email Lists</a></li>
+                                    <li class="nav-item dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            EXAMPLES POP OUT
+                                        </a>
+                                        <ul class="dropdown-menu submenu-menu">
+                                            <li><a class="dropdown-item text-dark" href="#">Procedure B</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="dropdown-item text-danger" href="https://apps.osfa.uga.edu/reports/">Reports</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#">Requests</a></li>
                                 </ul>
                             </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Employees
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="/employee-directory/">Employee Directory</a>
+                                    </li>
+                                    <li class="nav-item dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Leave
+                                        </a>
+                                        <ul class="dropdown-menu submenu-menu">
+                                            <li><a class="dropdown-item text-dark" href="#">Calendar</a></li>
+                                            <li><a class="dropdown-item text-dark" href="#">Manage</a></li>
+                                            <li><a class="dropdown-item text-dark" href="#">OneUSG Connect</a></li>
+                                            <li><a class="dropdown-item text-dark" href="#">Request</a></li>
+                                        </ul>                                        
+                                    </li> 
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Must Read</a>
+                                    </li> 
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="{% static 'documents/orgchart.pdf' %}" target="_blank">Organization Chart</a>
+                                    </li>  
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Staff Handbook</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Work Order</a>
+                                    </li>                                    
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Forms & Apps
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Access Change Monitor</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">EDE</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Form Finder</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">HOPE Transient</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">OSFA Form Email</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Reception</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Routing Slip</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Server List</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Travel Form</a>
+                                    </li>                                    
+                                </ul>
+                            </li> 
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Resources
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Approved Software</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Approved USB Users</a>
+                                    </li>
+                                    <li class="nav-item dropdown-submenu">
+                                        <a class="dropdown-item dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Calculators
+                                        </a>
+                                        <ul class="dropdown-menu submenu-menu">
+                                            <li><a class="dropdown-item text-dark" href="#">Leave Time Conversion Chart</a></li>
+                                            <li><a class="dropdown-item text-dark" href="#">Loan Net and Gross Disbursements</a></li>
+                                        </ul>                                        
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Contact Directory</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="/links">OSFA Links</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">OSFA Quick References</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="https://uga.scholarshipuniverse.com/" target="_blank">Scholarship Universe</a>
+                                    </li>                                       
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Schedules
+                                </a>
+                                 <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Calendar</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Client Services On-Call</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Flex Time</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Peak Processing and Services Dates</a>
+                                    </li>                                    
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Statistics
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item text-dark" href="#">Reception</a>
+                                    </li>                                  
+                                </ul> 
+                            </li>                             
                             <li class="nav-item">
                                 <a class="nav-link active" aria-current="page" href="{% url 'admin:index' %}">Admin</a>
                             </li>                            
@@ -72,7 +213,6 @@
         </div>
 
         <div id="live-status" class="d-flex">
-            Live Status
         </div>
 
         <!-- Add all page content inside this div if you want the side nav to push page content to the right (not used if you only want the sidenav to sit on top of the page -->

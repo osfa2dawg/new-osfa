@@ -117,14 +117,14 @@
             })
             .then(async response => {
                 if(!response.ok){
-                    throw new Error('Failed to fetch data.');
+                    throw new Error('Failed to fetch requests.');
                 }
                 const data = await response.json();
                 renderRows(data);
             })
             .catch(error => {
                 console.error('Error:', error);
-                tableBody.innerHTML = '<tr><td colspan="10" class="error">Could not load items at this time.</td></tr>';
+                tableBody.innerHTML = '<tr><td colspan="10" class="error">Could not load requests at this time.</td></tr>';
             });
         }
 

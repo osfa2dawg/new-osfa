@@ -16,6 +16,10 @@ class ExampleModel(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField()
 
+    class Meta:
+        verbose_name = 'Example Model'
+        verbose_name_plural = 'Example Models'
+
     def __str__(self):
         return self.name
        
@@ -23,6 +27,10 @@ class OsfaDepartment(models.Model):
     name = models.CharField(max_length=255, blank=False, null=False)
     code = models.CharField(max_length=5, blank=False, null=False)
     description = models.CharField(max_length=255, blank=True, null=True)
+
+    class Meta:
+        verbose_name = 'Osfa Department'
+        verbose_name_plural = 'Osfa Departments'
     
     def __str__(self):
         return self.name            
@@ -35,13 +43,25 @@ class OsfaRequestUser(models.Model):
     
     class Meta:
         unique_together = ('user', 'request')
+        verbose_name = 'Osfa Request User'
+        verbose_name_plural = 'Osfa Request Users'
 class OsfaLiveStatus(models.Model):
     status_text = models.CharField(max_length=50, null=False)
     status_icon = models.CharField(max_length=50, null=False)
 
+    class Meta:
+        verbose_name = 'Osfa Live Status'
+        verbose_name_plural = 'Osfa Live Statuses'
+
     def __str__(self):
         return self.status_text
 
+class OsfaUserType(models.Model):
+    name = models.CharField(max_length=50, null=False)
+    
+    def __str__(self):
+        return self.name 
+    
 class OsfaUser(AbstractUser):
     extra_field = models.CharField(max_length=100, blank=True)
     department = models.ForeignKey(OsfaDepartment, on_delete=models.CASCADE, null=True, blank=True, related_name="users", verbose_name='Department')  
@@ -59,6 +79,11 @@ class OsfaUser(AbstractUser):
     isNotary = models.BooleanField(null=False, default=False, verbose_name="Is Notary")
     phone_number = models.CharField(max_length=20, blank=True)
     birthday = models.CharField(max_length=5, blank=True)
+    user_type = models.ForeignKey(OsfaUserType, on_delete=models.CASCADE, null=True, blank=True, related_name="user_types", verbose_name="User Types")
+
+    class Meta:
+        verbose_name = 'Osfa User'
+        verbose_name_plural = 'Osfa Users'
      
 class OsfaRequests(models.Model):
     number = models.IntegerField(unique=True, null=False)
@@ -82,6 +107,10 @@ class OsfaRequests(models.Model):
         related_name='requests'
     )
 
+    class Meta:
+        verbose_name = 'Osfa Request'
+        verbose_name_plural = 'Osfa Requests'
+
 class OsfaRequestsAttachments(models.Model):
     request = models.ForeignKey(
         OsfaRequests,
@@ -97,9 +126,17 @@ class OsfaRequestsAttachments(models.Model):
     original_name = models.CharField(max_length=255)
     file = models.FileField(upload_to=osfa_attachment_upload_path)
     uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Osfa Request Attachment'
+        verbose_name_plural = 'Osfa Request Attachments'
     
 class OsfaLinksCategory(models.Model):
     category = models.CharField(max_length=255, null=False)
+
+    class Meta:
+        verbose_name = 'Osfa Link Category'
+        verbose_name_plural = 'Osfa Link Categories'
 
     def __str__(self):
         return self.category
@@ -115,8 +152,10 @@ class OsfaLinks(models.Model):
         blank=True,
     )
 
+    class Meta:
+        verbose_name = 'Osfa Link'
+        verbose_name_plural = 'Osfa Links'
+
     def __str__(self):
         return self.link_text
-    
-
     

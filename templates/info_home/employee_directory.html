@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Links{% endblock %}
+
+{% block content %}
+
+<div class="container py-2">
+     <h2>Employee Directory</h2>
+
+     <div id="table-directory" class="d-flex flex-wrap gap-2"></div>
+     <div id="user-detail" class="mt-3"></div>
+</div>
+
+<script>
+     document.addEventListener('DOMContentLoaded', function(){
+          const container = document.getElementById('table-directory');
+          const detailContainer = document.getElementById('user-detail');
+
+          if (!container) {
+               return;
+          }
+
+          const renderUserDetail = (user) => {
+               if (!detailContainer) {
+                    return;
+               }
+
+               const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
+               detailContainer.innerHTML = `
+                    <div class="card border-danger col-4">
+                         <div class="card-header bg-danger text-white">Selected User</div>
+                         <div class="card-body">
+                              <table class="table">
+                                   <tr>
+                                        <th><strong>ID:</strong></th>
+                                        <td>${user.id || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>MY ID:</strong></th>
+                                        <td>${user.username || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Name:</strong></th>
+                                        <td>${fullName || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Username:</strong></th>
+                                        <td>${user.username || 'N/A'} <i class="ms-1 bi bi-copy" style="cursor:pointer" onclick="navigator.clipboard.writeText('${user.username}')"></i></td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Department:</strong></th>
+                                        <td>${user.department || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Email:</strong></th>
+                                        <td>${user.email || 'N/A'} <i class="ms-1 bi bi-copy" style="cursor:pointer" onclick="navigator.clipboard.writeText('${user.email}')"></i></td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Phone Number:</strong></th>
+                                        <td>${user.phone_number || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Is Requestor:</strong></th>
+                                        <td>${user.isRequestor || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Is Requestor Admin:</strong></th>
+                                        <td>${user.isRequestorAdmin || 'N/A'}</td>
+                                   </tr>
+                                   <tr>
+                                        <th><strong>Live Status:</strong></th>
+                                        <td>${user.live_status || 'N/A'}</td>
+                                   </tr>                                      
+                              </table>
+                         </div>
+                    </div>
+               `;
+          };
+
+          fetch('/api/users/by-user-type', {
+               method: 'GET',
+               headers: {
+                    'Content-Type': 'application/json'
+               }
+          })
+          .then(async response => {
+               if (!response.ok) {
+                    throw new Error('Failed to load employee contact data.');
+               }
+
+               const data = await response.json();
+               const colWidth = data.length ? (100 / data.length).toFixed(1) : '100';
+
+               data.forEach((element) => {
+                    const column = document.createElement('div');
+                    column.className = 'ps-1';
+                    column.style.width = `${colWidth}%`;
+
+                    const card = document.createElement('div');
+                    card.className = 'card text-light bg-danger fw-bold';
+
+                    const header = document.createElement('div');
+                    header.className = 'card-header justify-content-center';
+                    header.textContent = element.user_type;
+
+                    const body = document.createElement('div');
+                    body.className = 'card-body p-1';
+
+                    const userList = document.createElement('ul');
+                    userList.className = 'list-group list-group-flush';
+
+                    element.users.forEach((user) => {
+                         const listItem = document.createElement('li');
+                         listItem.className = 'list-group-item text-danger status-item';
+
+                         const row = document.createElement('div');
+                         row.className = 'row align-items-center';
+
+                         const col = document.createElement('div');
+                         col.className = 'col fw-bold';
+
+                         const button = document.createElement('button');
+                         button.type = 'button';
+                         button.className = 'btn btn-link p-0 text-danger text-start';
+                         button.textContent = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
+                         button.addEventListener('click', () => {
+                              fetch(`/api/users/${user.id}`)
+                                   .then((userResponse) => {
+                                        if (!userResponse.ok) {
+                                             throw new Error('Failed to load the selected user record.');
+                                        }
+                                        return userResponse.json();
+                                   })
+                                   .then((userDetail) => {
+                                        console.log("userDetail", userDetail);
+                                        renderUserDetail(userDetail);
+                                   })
+                                   .catch((error) => {
+                                        console.error('Error:', error);
+                                        if (detailContainer) {
+                                             detailContainer.innerHTML = '<div class="alert alert-danger">Could not load the selected user record.</div>';
+                                        }
+                                   });
+                         });
+
+                         col.appendChild(button);
+                         row.appendChild(col);
+                         listItem.appendChild(row);
+                         userList.appendChild(listItem);
+                    });
+
+                    body.appendChild(userList);
+                    card.appendChild(header);
+                    card.appendChild(body);
+                    column.appendChild(card);
+                    container.appendChild(column);
+               });
+          })
+          .catch((error) => {
+               console.error('Error:', error);
+               if (detailContainer) {
+                    detailContainer.innerHTML = '<div class="alert alert-danger">Could not load employee contact info at this time.</div>';
+               }
+          });
+     });
+</script>
+
+{% endblock %}

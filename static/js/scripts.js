@@ -58,10 +58,11 @@ updateTime();
 // Update every second so the minute rolls over exactly on time
 setInterval(updateTime, 1000);
 
-document.addEventListener('DOMContentLoaded', function(){
-    buildLiveStatus();
-});
+const isHomePage = window.location.pathname === '/' || window.location.pathname === '/home/' || window.location.pathname === '';
 
+if (isHomePage) {
+    buildLiveStatus();
+}
 
 function buildLiveStatus(){
     const container = document.getElementById("live-status");

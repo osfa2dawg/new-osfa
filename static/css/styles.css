@@ -9,6 +9,54 @@
      background-color: #e9ecef;
 }
 
+.navbar .dropdown-menu {
+    margin-top: 0;
+}
+
+.navbar .dropdown-menu .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-top: 0;
+    margin-left: 0.125rem;
+}
+
+.navbar .dropdown-menu .dropdown.show > .dropdown-menu {
+    display: block;
+}
+
+.navbar .dropdown-menu .dropdown-toggle::after {
+    margin-left: 0.5em;
+}
+
+.dropdown-submenu {
+    position: relative;
+    padding-right: 0.5rem;
+}
+
+.dropdown-submenu > .submenu-menu {
+    top: 0;
+    left: 100%;
+    margin-top: 0;
+    margin-left: 0;
+    padding-left: 0.25rem;
+}
+
+.dropdown-submenu:hover > .submenu-menu,
+.dropdown-submenu:focus-within > .submenu-menu {
+    display: block;
+}
+
+.dropdown-submenu::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -0.5rem;
+    bottom: 0;
+    width: 0.75rem;
+}
+
 /* Login page styling */
 .login-page {
     min-height: calc(100vh - 120px);

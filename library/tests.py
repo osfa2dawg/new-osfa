@@ -3,7 +3,7 @@ import json
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from .models import OsfaDepartment, OsfaRequestUser, OsfaRequests, OsfaUser, OsfaRequestsAttachments, OsfaLiveStatus
+from .models import OsfaDepartment, OsfaRequestUser, OsfaRequests, OsfaUser, OsfaRequestsAttachments, OsfaLiveStatus, OsfaUserType
 
 #   python manage.py test library.tests
 
@@ -160,9 +160,9 @@ class UserDepartmentGroupingTests(TestCase):
         self.assertIn('Operations', grouped)
         self.assertIn('Unassigned', grouped)
 
-        self.assertIn(self.user_a.id, [user['id'] for user in grouped['Engineering']])
-        self.assertIn(self.user_b.id, [user['id'] for user in grouped['Operations']])
-        self.assertIn(self.user_c.id, [user['id'] for user in grouped['Unassigned']])
+        self.assertIn(self.user_a.pk, [user['id'] for user in grouped['Engineering']])
+        self.assertIn(self.user_b.pk, [user['id'] for user in grouped['Operations']])
+        self.assertIn(self.user_c.pk, [user['id'] for user in grouped['Unassigned']])
 
 
 class UserLiveStatusTests(TestCase):
@@ -180,11 +180,85 @@ class UserLiveStatusTests(TestCase):
         self.assertEqual(response.status_code, 200)
         payload = response.json()
         flat_users = [user for group in payload for user in group['users']]
-        user_payload = next(user for user in flat_users if user['id'] == self.user.id)
+        user_payload = next(user for user in flat_users if user['id'] == self.user.pk)
 
         self.assertEqual(user_payload['live_status'], 'Active')
         self.assertEqual(user_payload['live_status_record']['status_text'], 'Active')
         self.assertEqual(user_payload['live_status_record']['status_icon'], '✅')
+
+
+class UserDetailTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(
+            username='detail-user',
+            password='secret123',
+            first_name='Ada',
+            last_name='Lovelace',
+        )
+        self.client.force_authenticate(user=self.user)
+
+    def test_returns_full_user_record_by_id(self):
+        response = self.client.get(f'/api/users/{self.user.pk}')
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload['id'], self.user.pk)
+        self.assertEqual(payload['username'], 'detail-user')
+        self.assertEqual(payload['first_name'], 'Ada')
+        self.assertEqual(payload['last_name'], 'Lovelace')
+
+
+class UserTypeGroupingTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = OsfaUser.objects.create_user(username='type-viewer', password='secret123')
+        self.client.force_authenticate(user=self.user)
+
+        self.requestor_type = OsfaUserType.objects.create(name='Requestor')
+        self.programmer_type = OsfaUserType.objects.create(name='Programmer')
+        self.notary_type = OsfaUserType.objects.create(name='Notary')
+
+        self.requestor = OsfaUser.objects.create_user(
+            username='requestor-user',
+            password='secret123',
+            first_name='Alice',
+            last_name='Adams',
+            user_type=self.requestor_type,
+        )
+        self.programmer = OsfaUser.objects.create_user(
+            username='programmer-user',
+            password='secret123',
+            first_name='Bob',
+            last_name='Brown',
+            user_type=self.programmer_type,
+        )
+        self.notary = OsfaUser.objects.create_user(
+            username='notary-user',
+            password='secret123',
+            first_name='Carol',
+            last_name='Clark',
+            user_type=self.notary_type,
+        )
+
+    def test_groups_users_by_user_type_with_first_and_last_names(self):
+        response = self.client.get('/api/users/by-user-type')
+
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        grouped = {item['user_type']: item['users'] for item in payload}
+
+        self.assertIn('Requestor', grouped)
+        self.assertIn('Programmer', grouped)
+        self.assertIn('Notary', grouped)
+
+        requestor_user = next(user for user in grouped['Requestor'] if user['first_name'] == 'Alice')
+        programmer_user = next(user for user in grouped['Programmer'] if user['first_name'] == 'Bob')
+        notary_user = next(user for user in grouped['Notary'] if user['first_name'] == 'Carol')
+
+        self.assertEqual(requestor_user['last_name'], 'Adams')
+        self.assertEqual(programmer_user['last_name'], 'Brown')
+        self.assertEqual(notary_user['last_name'], 'Clark')
 
 
 class RequestSignTests(TestCase):

@@ -39,3 +39,7 @@ def links(request):
           Prefetch('links', queryset=OsfaLinks.objects.order_by('link_text'))
      ).order_by('category')
      return render(request, 'info_home/links.html', {'categories': categories})
+
+@login_required
+def employee_directory(request):
+     return render(request, 'info_home/employee_directory.html')

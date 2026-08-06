@@ -1,23 +1,23 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import ExampleModel, OsfaUser, OsfaDepartment, OsfaLinks, OsfaLinksCategory, OsfaLiveStatus
+from .models import ExampleModel, OsfaUser, OsfaDepartment, OsfaLinks, OsfaLinksCategory, OsfaLiveStatus, OsfaUserType
 
 #    Extend UserAdmin
 class OsfaUserAdmin(UserAdmin):
-     list_display = ('first_name', 'last_name', 'username', 'department', 'live_status', 'isRequestor', 'isRequestorAdmin', 'isNotary', 'is_staff')
-     list_filter = ('department', 'live_status', 'isRequestor', 'isRequestorAdmin', 'isNotary', 'is_staff')
-     search_fields = ('username', 'email', 'first_name', 'last_name')
+     list_display = ('first_name', 'last_name', 'username', 'department', 'live_status', 'isRequestor', 'isRequestorAdmin', 'isNotary', 'is_staff', 'user_type')
+     list_filter = ('department', 'live_status', 'isRequestor', 'isRequestorAdmin', 'isNotary', 'is_staff', 'user_type')
+     search_fields = ('username', 'email', 'first_name', 'last_name', 'user_type')
      fieldsets = (
           *UserAdmin.fieldsets,
           (
-               'Custom Fields', {'fields': ('department', 'live_status', 'isRequestor', 'isRequestorAdmin','isRequestorProgrammer', 'isNotary', 'phone_number', 'birthday')}
+               'Custom Fields', {'fields': ('department', 'live_status', 'isRequestor', 'isRequestorAdmin','isRequestorProgrammer', 'isNotary', 'phone_number', 'birthday', 'user_type')}
           ),
      )
      
      add_fieldsets = (
           *UserAdmin.add_fieldsets,
           (
-               'Custom Fields', {'fields': ('department', 'isRequestor', 'isRequestorAdmin', 'isRequestorProgrammer', 'isNotary', 'phone_number', 'birthday')}
+               'Custom Fields', {'fields': ('department', 'isRequestor', 'isRequestorAdmin', 'isRequestorProgrammer', 'isNotary', 'phone_number', 'birthday', 'user_type')}
           )
      )
 
@@ -34,3 +34,4 @@ class OsfaLinksAdmin(admin.ModelAdmin):
 
 admin.site.register(OsfaLinks, OsfaLinksAdmin)
 admin.site.register(OsfaLinksCategory)
+admin.site.register(OsfaUserType)
