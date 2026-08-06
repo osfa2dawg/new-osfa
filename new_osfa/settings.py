@@ -71,11 +71,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    'rest_framework',
-    
+    'rest_framework',    
     'info_home',
     'library.apps.LibraryConfig',
+    'wagtail',
 ]
 
 MIDDLEWARE = [
