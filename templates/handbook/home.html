@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Handbook</h1>
+
+{% if query %}
+     <p>{{ pages.count }} page(s) found for <strong>{{query}}</strong></p>
+{% else %}
+     <p>{{ pages.count }} page(s) found</p>
+{% endif %}
+
+<form method="get">
+     <input 
+          type="text" 
+          name="q" 
+          value="{{ query }}" 
+          placeholder="Search handbook..." />
+     <button type="submit">Search</button>
+</form>
+
+<hr/>
+
+<ul>
+     {% for page in pages %}
+          <li>
+               <a href="/handbook/{{ page.slug }}/">
+                    {{ page.title }}
+               </a>
+               <div>
+                    {{ page.body|striptags|truncatechars:200 }}
+               </div>
+               <br/>
+          </li>
+     {% empty %}
+          <li>No matching pages found.</li>
+     {% endfor %}
+</ul>
+
+{% endblock %}

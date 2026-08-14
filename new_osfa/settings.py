@@ -71,10 +71,26 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+        
+    'wagtail.contrib.forms',
+    'wagtail.contrib.redirects',
+    'wagtail.embeds',
+    'wagtail.sites',
+    'wagtail.users',
+    'wagtail.snippets',
+    'wagtail.documents',
+    'wagtail.images',
+    'wagtail.search',
+    'wagtail.admin',
+    'wagtail',
+    'modelcluster',
+    'taggit',
+
     'rest_framework',    
     'info_home',
     'library.apps.LibraryConfig',
-    'wagtail',
+    'handbook',
+
 ]
 
 MIDDLEWARE = [
@@ -197,3 +213,5 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated', # Everything requires login!
     ]
 }
+WAGTAIL_SITE_NAME = "OSFA Handbook"
+WAGTAILADMIN_BASE_URL = "http://127.0.0.1:8000"

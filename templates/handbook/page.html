@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+
+<p>
+    <a href="/handbook/"><i class="bi bi-skip-backward-fill fs-5 ms-2 me-2"></i>Back to Handbook</a> 
+</p>
+<div class="container">
+
+    {{ page.body|richtext }}
+
+</div>
+
+{% endblock %}

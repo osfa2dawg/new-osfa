@@ -19,10 +19,16 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 
+from wagtail.admin import urls as wagtailadmin_urls
+from wagtail.documents import urls as wagtaildocs_urls
+
 urlpatterns = [  
     path('requests/', include('info_requests.urls')),
     path('api/', include('library.urls')),
     path('admin/', admin.site.urls, name='admin'),
+    path('cms/', include(wagtailadmin_urls)),
+    path('documents/', include(wagtaildocs_urls)),
+    path('handbook/', include('handbook.urls')),
     path('', include('info_home.urls')),
 ]
 
