@@ -80,3 +80,6 @@ celerybeat-schedule
 
 # Django secret key file
 secret_key.txt
+
+# Test artifacts
+tests/js/.rendered/

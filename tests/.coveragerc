@@ -1,0 +1,10 @@
+[run]
+branch = True
+omit =
+    */migrations/*
+    */tests.py
+    new_osfa/asgi.py
+    new_osfa/wsgi.py
+
+[html]
+directory = htmlcov

@@ -1,0 +1,14 @@
+{
+  "name": "osfa-template-js-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "jquery": "3.6.4",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.4"
+  }
+}
